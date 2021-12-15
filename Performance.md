@@ -1,4 +1,4 @@
-<p align="center"><img src=/media/images/cutlass-2.8-gemm-performance.png></p>
+<p align="center"><img src=https://github.com/NVIDIA/cutlass/blob/master/media/images/cutlass-2.8-gemm-performance.png></p>
 
 CUTLASS primitives are very efficient.  When used to construct device-wide GEMM kernels,
 they exhibit performance comparable to cuBLAS for scalar GEMM
