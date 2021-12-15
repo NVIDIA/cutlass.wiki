@@ -23,7 +23,7 @@ Implicit GEMM is the formulation of a convolution operation as a GEMM thereby ta
 CUTLASS's modular GEMM pipeline. 
 This allows CUTLASS to build convolutions by reusing highly optimized warp-wide GEMM components and below. 
 
-See the [Quick Start Guide](/media/docs/quickstart.md) to get started quickly.
+See the [Quick Start Guide](https://github.com/NVIDIA/cutlass/blob/master/media/docs/quickstart.md) to get started quickly.
 
-See the [functionality listing](/media/docs/functionality.md) for the list of operations
+See the [functionality listing](https://github.com/NVIDIA/cutlass/blob/master//media/docs/functionality.md) for the list of operations
 supported at each level of the execution model hierarchy.
