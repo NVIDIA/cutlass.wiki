@@ -47,4 +47,4 @@ CUTLASS 2.8 is an update to CUTLASS adding:
   - CUDA 10.2
 - Updates and bugfixes from the community (thanks!)
 
-**See the [CHANGELOG](CHANGELOG.md) for a detailed listing of releases and updates.**
+**See the [CHANGELOG](https://github.com/NVIDIA/cutlass/blob/master/CHANGELOG.md) for a detailed listing of releases and updates.**
