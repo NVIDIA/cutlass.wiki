@@ -14,7 +14,7 @@ We have tested the following environments.
 | Ubuntu 21.04 | GCC 11.2.0 |
 
 Additionally, CUTLASS may be built with clang. 
-See [these instructions](media/docs/quickstart.md#clang) for more details.
+See [these instructions](https://github.com/NVIDIA/cutlass/blob/master/media/docs/quickstart.md#clang) for more details.
 
 CUTLASS runs successfully on the following NVIDIA GPUs, and it is expected to be efficient on
 any Volta-, Turing-, or NVIDIA Ampere- architecture NVIDIA GPU. 
