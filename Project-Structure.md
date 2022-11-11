@@ -3,7 +3,7 @@ CUTLASS is arranged as a header-only library along with Utilities, Tools, Exampl
 and template concepts defined in the CUTLASS project.
 
 A detailed explanation of the source code organization may be found in the 
-[CUTLASS documentation](blob/master/media/docs/code_organization.md), but several main components are summarized below.
+[CUTLASS documentation](https://github.com/NVIDIA/cutlass/blob/master/media/docs/code_organization.md), but several main components are summarized below.
 
 ## CUTLASS Template Library
 
@@ -56,4 +56,4 @@ tools/
 The `test/unit/` directory consist of unit tests implemented with Google Test that demonstrate
 basic usage of Core API components and complete tests of the CUTLASS GEMM computations.
 
-Instructions for building and running the Unit tests are described in the [Quickstart guide](blob/master/media/docs/quickstart.md).
+Instructions for building and running the Unit tests are described in the [Quickstart guide](https://github.com/NVIDIA/cutlass/blob/master/media/docs/quickstart.md).
