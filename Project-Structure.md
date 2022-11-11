@@ -3,7 +3,7 @@ CUTLASS is arranged as a header-only library along with Utilities, Tools, Exampl
 and template concepts defined in the CUTLASS project.
 
 A detailed explanation of the source code organization may be found in the 
-[CUTLASS documentation](media/docs/code_organization.md), but several main components are summarized below.
+[CUTLASS documentation](https://github.com/NVIDIA/cutlass/blob/master/media/docs/code_organization.md), but several main components are summarized below.
 
 ## CUTLASS Template Library
 
