@@ -1,4 +1,4 @@
-![ALT](/media/images/gemm-hierarchy-with-epilogue-no-labels.png "Complete CUDA GEMM decomposition")
+![ALT](https://github.com/NVIDIA/cutlass/blob/master/media/images/gemm-hierarchy-with-epilogue-no-labels.png "Complete CUDA GEMM decomposition")
 
 # CUTLASS 2.10
 
@@ -19,7 +19,7 @@ mixed-precision computations, providing specialized data-movement and
 multiply-accumulate abstractions for half-precision floating
 point (FP16), BFloat16 (BF16), Tensor Float 32 (TF32),
 single-precision floating point (FP32),
-[FP32 emulation via tensor core instruction](/examples/27_ampere_3xtf32_fast_accurate_tensorop_gemm),
+[FP32 emulation via tensor core instruction](https://github.com/NVIDIA/cutlass/tree/master/examples/27_ampere_3xtf32_fast_accurate_tensorop_gemm),
 double-precision floating
 point (FP64) types, integer data types (4b and 8b), and binary data types (1b). 
 CUTLASS demonstrates warp-synchronous matrix multiply operations 
@@ -31,20 +31,20 @@ Implicit GEMM is the formulation of a convolution operation as a GEMM thereby ta
 CUTLASS's modular GEMM pipeline. 
 This allows CUTLASS to build convolutions by reusing highly optimized warp-wide GEMM components and below. 
 
-See the [Quick Start Guide](/media/docs/quickstart.md) to get started quickly.
+See the [Quick Start Guide](https://github.com/NVIDIA/cutlass/blob/master/media/docs/quickstart.md) to get started quickly.
 
-See the [functionality listing](/media/docs/functionality.md) for the list of operations
+See the [functionality listing](https://github.com/NVIDIA/cutlass/blob/master/media/docs/functionality.md) for the list of operations
 supported at each level of the execution model hierarchy.
 
 # What's New in CUTLASS 2.10
 
 CUTLASS 2.10 is an update to CUTLASS adding:
-- [CUTLASS Python](/examples/40_cutlass_py) now supports GEMM, Convolution and Grouped GEMM for different data types as well as different epilogue flavors.  
-- Optimizations for CUTLASS's [Grouped GEMM](examples/24_gemm_grouped/gemm_grouped.cu) kernel.  It can move some scheduling into the host side if applicable.
-- Optimizations for [GEMM+Softmax](examples/35_gemm_softmax).
-- [Grouped GEMM for Multihead Attention](examples/41_multi_head_attention) is a general MHA that does not require equal sequence length in every GEMM.
-- [GEMM + Layer norm fusion for Ampere](examples/37_gemm_layernorm_gemm_fusion/) can fuse the layernorm into GEMMs before and after.
-- [GEMM Epilogue Permutation Fusion](examples/39_gemm_permute) can permute the GEMM output before storing.
+- [CUTLASS Python](https://github.com/NVIDIA/cutlass/tree/master/examples/40_cutlass_py) now supports GEMM, Convolution and Grouped GEMM for different data types as well as different epilogue flavors.  
+- Optimizations for CUTLASS's [Grouped GEMM](https://github.com/NVIDIA/cutlass/tree/master/examples/24_gemm_grouped/gemm_grouped.cu) kernel.  It can move some scheduling into the host side if applicable.
+- Optimizations for [GEMM+Softmax](https://github.com/NVIDIA/cutlass/tree/master/examples/35_gemm_softmax).
+- [Grouped GEMM for Multihead Attention](https://github.com/NVIDIA/cutlass/tree/master/examples/41_multi_head_attention) is a general MHA that does not require equal sequence length in every GEMM.
+- [GEMM + Layer norm fusion for Ampere](https://github.com/NVIDIA/cutlass/tree/master/examples/37_gemm_layernorm_gemm_fusion/) can fuse the layernorm into GEMMs before and after.
+- [GEMM Epilogue Permutation Fusion](https://github.com/NVIDIA/cutlass/tree/master/examples/39_gemm_permute) can permute the GEMM output before storing.
 - [Grouped convolution targeting implicit GEMM](test/unit/conv/device/group_conv2d_fprop_implicit_gemm_f16nhwc_f16nhwc_f16nhwc_tensor_op_f32_sm80.cu) introduces the first group convolution implementation to CUTLASS.  It is an Analytical implementation, not an Optimized.
 - [Depthwise separable convolution](test/unit/conv/device/depthwise_fprop_implicit_gemm_f16nhwc_f16nhwc_f16nhwc_simt_f16_sm60.cu) introduces the first depthwise convolution which is also Analytical for now.
 - Standalone [Layernorm](/tools/util/include/cutlass/util/device_layernorm.h) and [Pooling](/tools/util/include/cutlass/util/device_nhwc_pooling.h) kernels.
