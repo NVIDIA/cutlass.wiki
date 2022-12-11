@@ -1,0 +1,1 @@
+CUTLASS is released by NVIDIA Corporation as Open Source software under the [3-clause "New" BSD license](https://github.com/NVIDIA/cutlass/blob/master/LICENSE.txt).
