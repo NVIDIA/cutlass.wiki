@@ -1,8 +1,8 @@
-![ALT](https://github.com/NVIDIA/cutlass/blob/master/media/images/gemm-hierarchy-with-epilogue-no-labels.png "Complete CUDA GEMM decomposition")
+![ALT](/media/images/gemm-hierarchy-with-epilogue-no-labels.png "Complete CUDA GEMM decomposition")
 
-# CUTLASS 2.10
+# CUTLASS 2.11
 
-_CUTLASS 2.10 - August 2022_
+_CUTLASS 2.11 - November 2022_
 
 CUTLASS is a collection of CUDA C++ template abstractions for implementing
 high-performance matrix-multiplication (GEMM) and related computations at all levels 
@@ -19,7 +19,7 @@ mixed-precision computations, providing specialized data-movement and
 multiply-accumulate abstractions for half-precision floating
 point (FP16), BFloat16 (BF16), Tensor Float 32 (TF32),
 single-precision floating point (FP32),
-[FP32 emulation via tensor core instruction](https://github.com/NVIDIA/cutlass/tree/master/examples/27_ampere_3xtf32_fast_accurate_tensorop_gemm),
+[FP32 emulation via tensor core instruction](/examples/27_ampere_3xtf32_fast_accurate_tensorop_gemm),
 double-precision floating
 point (FP64) types, integer data types (4b and 8b), and binary data types (1b). 
 CUTLASS demonstrates warp-synchronous matrix multiply operations 
@@ -31,26 +31,26 @@ Implicit GEMM is the formulation of a convolution operation as a GEMM thereby ta
 CUTLASS's modular GEMM pipeline. 
 This allows CUTLASS to build convolutions by reusing highly optimized warp-wide GEMM components and below. 
 
-See the [Quick Start Guide](https://github.com/NVIDIA/cutlass/blob/master/media/docs/quickstart.md) to get started quickly.
+See the [Quick Start Guide](/media/docs/quickstart.md) to get started quickly.
 
-See the [functionality listing](https://github.com/NVIDIA/cutlass/blob/master/media/docs/functionality.md) for the list of operations
+See the [functionality listing](/media/docs/functionality.md) for the list of operations
 supported at each level of the execution model hierarchy.
 
-# What's New in CUTLASS 2.10
+# What's New in CUTLASS 2.11
 
-CUTLASS 2.10 is an update to CUTLASS adding:
-- [CUTLASS Python](https://github.com/NVIDIA/cutlass/tree/master/examples/40_cutlass_py) now supports GEMM, Convolution and Grouped GEMM for different data types as well as different epilogue flavors.  
-- Optimizations for CUTLASS's [Grouped GEMM](https://github.com/NVIDIA/cutlass/tree/master/examples/24_gemm_grouped) kernel.  It can move some scheduling into the host side if applicable.
-- Optimizations for [GEMM+Softmax](https://github.com/NVIDIA/cutlass/tree/master/examples/35_gemm_softmax).
-- [Grouped GEMM for Multihead Attention](https://github.com/NVIDIA/cutlass/tree/master/examples/41_multi_head_attention) is a general MHA that does not require equal sequence length in every GEMM.
-- [GEMM + Layer norm fusion for Ampere](https://github.com/NVIDIA/cutlass/tree/master/examples/37_gemm_layernorm_gemm_fusion/) can fuse the layernorm into GEMMs before and after.
-- [GEMM Epilogue Permutation Fusion](https://github.com/NVIDIA/cutlass/tree/master/examples/39_gemm_permute) can permute the GEMM output before storing.
-- [Grouped convolution targeting implicit GEMM](https://github.com/NVIDIA/cutlass/tree/master/test/unit/conv/device/group_conv2d_fprop_implicit_gemm_f16nhwc_f16nhwc_f16nhwc_tensor_op_f32_sm80.cu) introduces the first group convolution implementation to CUTLASS.  It is an Analytical implementation, not an Optimized.
-- [Depthwise separable convolution](https://github.com/NVIDIA/cutlass/tree/master/test/unit/conv/device/depthwise_fprop_implicit_gemm_f16nhwc_f16nhwc_f16nhwc_simt_f16_sm60.cu) introduces the first depthwise convolution which is also Analytical for now.
-- Standalone [Layernorm](https://github.com/NVIDIA/cutlass/tree/master/tools/util/include/cutlass/util/device_layernorm.h) and [Pooling](https://github.com/NVIDIA/cutlass/tree/master/tools/util/include/cutlass/util/device_nhwc_pooling.h) kernels.
-- [Back-to-back GEMM](https://github.com/NVIDIA/cutlass/tree/master/examples/13_two_tensor_op_fusion) enhancements.
-- Updates and bugfixes from the community (thanks!)
-- **Deprecation announcement:** CUTLASS plans to deprecate the following:
+CUTLASS 2.11 is an update to CUTLASS adding:
+- Stream-K, which is a new general way to do split-K.  It can not only improve performance, but can also significantly reduce the number of tile sizes that need to be profiled to find the best one.  
+- [Fused multi-head attention kernel](/examples/41_fused_multi_head_attention).  It has two variants: one for fixed sequence lengths, and another for variable sequence lengths.
+- [Dual GEMM](/examples/45_dual_gemm).  It can run two GEMMs that share the same left input matrix in one kernel.
+- Hopper improves [double precision matrix multiplication](/test/unit/gemm/device/gemm_f64n_f64t_f64t_tensor_op_f64_sm90.cu) by 2x compared to Ampere at iso-clocks. It is supported since CUDA 11.8.
+- [BLAS3](/test/unit/gemm/device/hemm_cf64_cf64_cf64_tensor_op_f64_sm90.cu) functions with Hoppers new double precision matrix multiplication instructions.
+- [ELL Block Sparse GEMM](/examples/43_ell_block_sparse_gemm).
+- [Optimized Group Conv](/examples/42_ampere_tensorop_group_conv).
+- [Optimized DepthWise Conv](/examples/46_depthwise_simt_conv2dfprop).
+- [Scripts](/examples/44_multi_gemm_ir_and_codegen) to fuse multiple back-to-back GEMM.
+- [FP8 data type definition](/include/cutlass/float8.h) and [conversion routines](/include/cutlass/numeric_conversion.h#L1274-2115).
+- Updates and bugfixes from the community (thanks!).  Big shout out to Meta's [xFormers](https://github.com/facebookresearch/xformers).
+- **Deprecation announcement:** CUTLASS plans to deprecate the following in the next major release:
   - Maxwell and Pascal GPU architectures
   - Ubuntu 16.04
   - CUDA 10.2
