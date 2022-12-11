@@ -14,6 +14,3 @@ CUTLASS is described in the following documents and the accompanying
 - [Tile Iterators](https://github.com/NVIDIA/cutlass/blob/master/media/docs/tile_iterator_concept.md) - describes C++ concepts for iterating over tiles of matrices in memory
 - [CUTLASS Profiler](https://github.com/NVIDIA/cutlass/blob/master/media/docs/profiler.md) - command-line driven profiling application
 - [CUTLASS Utilities](https://github.com/NVIDIA/cutlass/blob/master/media/docs/utilities.md) - additional templates used to facilitate rapid development
-
-We have also described the structure of an efficient GEMM in our talk at the
-[GPU Technology Conference 2018](http://on-demand.gputechconf.com/gtc/2018/presentation/s8854-cutlass-software-primitives-for-dense-linear-algebra-at-all-levels-and-scales-within-cuda.pdf).
