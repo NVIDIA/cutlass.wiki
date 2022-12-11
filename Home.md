@@ -1,4 +1,4 @@
-![ALT](https://github.com/NVIDIA/cutlass/blob/media/images/gemm-hierarchy-with-epilogue-no-labels.png "Complete CUDA GEMM decomposition")
+![ALT](https://github.com/NVIDIA/cutlass/raw/master/media/images/gemm-hierarchy-with-epilogue-no-labels.png)
 
 # CUTLASS 2.11
 
