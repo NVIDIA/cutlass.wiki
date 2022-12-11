@@ -1,0 +1,1 @@
+The official list of CUTLASS developers and contributors is available here: [CONTRIBUTORS](https://github.com/NVIDIA/cutlass/blob/master/CONTRIBUTORS.md).
