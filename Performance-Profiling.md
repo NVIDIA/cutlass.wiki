@@ -209,5 +209,5 @@ reference_device: Passed
 ## More Details on Compiling CUTLASS Kernels and CUTLASS Profiler
 - Please follow the links for more CMake examples on selectively compiling CUTLASS kernels:
   - [GEMM CMake Examples](https://github.com/NVIDIA/cutlass/blob/main/media/docs/cpp/quickstart.md#gemm-cmake-examples) 
-  - [Implicit GEMM conovlution CMake Examples](https://github.com/NVIDIA/cutlass/blob/main/media/docs/cpp/quickstart.md#convolution-cmake-examples)
+  - [Implicit GEMM convolution CMake Examples](https://github.com/NVIDIA/cutlass/blob/main/media/docs/cpp/quickstart.md#convolution-cmake-examples)
 - [Further details about the CUTLASS Profiler are described here.](https://github.com/NVIDIA/cutlass/blob/main/media/docs/cpp/profiler.md)
